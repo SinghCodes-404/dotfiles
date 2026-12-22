@@ -14,7 +14,8 @@ set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 HOME_REAL="$(cd "$HOME" && pwd -P)"
 BACKUP="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
-ALL_PACKAGES=(zsh starship tmux nvim git hypr)
+ALL_PACKAGES=(zsh starship tmux nvim git alacritty hypr hypr-base waybar rofi)
+NEEDS_BASE=(hypr hypr-base waybar rofi) # these only make sense on top of JaKooLit's setup
 
 DRY_RUN=0
 PLUGINS_ONLY=0
@@ -47,11 +48,14 @@ for tool in git stow; do
   command -v "$tool" >/dev/null || die "$tool is missing. Install it first: sudo pacman -S $tool"
 done
 
-# hypr only holds the user part of JaKooLit's setup, so it is useless without the base
-if ((!PLUGINS_ONLY)) && has_package hypr && [[ ! -d $HOME/.config/hypr/scripts ]]; then
-  warn "Skipping hypr: install https://github.com/JaKooLit/Hyprland-Dots first, then run ./install.sh hypr"
-  kept=()
-  for p in "${PACKAGES[@]}"; do [[ $p == hypr ]] || kept+=("$p"); done
+if ((!PLUGINS_ONLY)) && [[ ! -d $HOME/.config/hypr/scripts ]]; then
+  kept=() skipped=()
+  for p in "${PACKAGES[@]}"; do
+    if [[ " ${NEEDS_BASE[*]} " == *" $p "* ]]; then skipped+=("$p"); else kept+=("$p"); fi
+  done
+  if ((${#skipped[@]})); then
+    warn "Skipping ${skipped[*]}: install https://github.com/JaKooLit/Hyprland-Dots first, then run ./install.sh ${skipped[*]}"
+  fi
   PACKAGES=("${kept[@]}")
 fi
 
