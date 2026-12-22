@@ -44,6 +44,10 @@ alias lla='ls -la'
 alias rm='rm -v'
 # system fixes
 alias usbfix='sudo bash ~/dotfiles/scripts/usb-reset.sh'  # revive the 2 dead USB ports + Bluetooth
+alias btfix='sudo bash ~/dotfiles/scripts/bt-reset.sh'  # reset Bluetooth chip (lag/stutter after Windows)
+alias btsync='sudo bash ~/dotfiles/scripts/bt-sync-windows-key.sh $BTSYNC_DEVICE'  # copy Windows' Bluetooth pairing key into Linux (dual-boot)
+alias waybarfix='hyprctl dispatch exec waybar'
+[[ -r ~/.zsh/copy-tools.zsh ]] && source ~/.zsh/copy-tools.zsh  # pcopy / pmove: fast verified folder copies
 
 # ---- Keybindings ----
 bindkey '^H' backward-kill-word   # Ctrl+Backspace = delete word backward
@@ -80,6 +84,7 @@ fi
 
 # ---- Other Tools ----
 [ -s "$HOME/.config/envman/load.sh" ] && source "$HOME/.config/envman/load.sh"
+[[ -r ~/.zshrc.local ]] && source ~/.zshrc.local  # settings for this machine only, not tracked
 
 # ---- Syntax Highlighting (keep last) ----
 [[ -r $ZSH_PLUGIN_DIR/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] &&
