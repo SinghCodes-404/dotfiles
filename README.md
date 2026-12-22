@@ -1,4 +1,4 @@
-# dotfiles
+# Hyprland dotfiles
 
 My Arch Linux desktop: Hyprland on a laptop with an NVIDIA GPU, with Zsh, tmux and Neovim. The Hyprland part sits on top of [JaKooLit's Hyprland-Dots](https://github.com/JaKooLit/Hyprland-Dots). This repository holds my settings and the scripts added to it, not the whole base.
 
@@ -47,7 +47,7 @@ sudo pacman -S --needed git stow zsh tmux neovim starship fzf zoxide lsd bat fd 
 ```
 
 ```bash
-git clone https://github.com/SinghCodes-404/dotfiles ~/dotfiles
+git clone https://github.com/SinghCodes-404/hyprland-dotfiles ~/dotfiles
 ```
 
 ```bash
