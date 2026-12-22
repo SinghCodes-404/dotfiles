@@ -2,19 +2,20 @@
 
 My Arch Linux desktop: Hyprland on a laptop with an NVIDIA GPU, with Zsh, tmux and Neovim. The Hyprland part sits on top of [JaKooLit's Hyprland-Dots](https://github.com/JaKooLit/Hyprland-Dots). This repository holds my settings and the scripts added to it, not the whole base.
 
-<!-- Screenshots: add the files listed in docs/screenshots/README.md, then delete this line and the closing one.
-![Desktop with tiled windows](docs/screenshots/desktop.png)
+![Desktop with three tiled terminals and the bar](docs/screenshots/desktop.png)
 
 | Wallpaper menu | tmux and Neovim |
 | --- | --- |
-| ![Wallpaper menu with daily suggestions](docs/screenshots/wallpaper-menu.png) | ![Terminal with tmux and Neovim](docs/screenshots/terminal.png) |
--->
+| ![Wallpaper menu with daily suggestions](docs/screenshots/wallpaper-menu.png) | ![Terminal with tmux, Neovim and a shell](docs/screenshots/terminal.png) |
 
 ## What is in here
 
 | Folder | What it sets up |
 | --- | --- |
 | `hypr` | Hyprland keybinds, window rules, look, startup apps and scripts |
+| `hypr-base` | The files of the JaKooLit base that I changed: lock screen, monitors, and its wallpaper scripts moved to `awww` |
+| `waybar`, `rofi` | A 12-hour clock and a trimmed Chroma Edge bar style; smaller menu text |
+| `alacritty` | See-through terminal with the Catppuccin Frappe colours |
 | `nvim` | Neovim, based on kickstart.nvim, with language servers, Telescope, Neo-tree and lazygit |
 | `tmux` | tmux with Ctrl+A as prefix, vim-style pane movement and the Catppuccin Frappe theme |
 | `zsh` | Zsh with suggestions, syntax highlighting and modern replacements for `ls`, `cat`, `find` and `du` |
@@ -31,12 +32,15 @@ My Arch Linux desktop: Hyprland on a laptop with an NVIDIA GPU, with Zsh, tmux a
 | [`DevLayout.sh`](hypr/.config/hypr/UserScripts/DevLayout.sh) | Opens a terminal on workspace 1 and a browser on workspace 2 with one key. |
 | [`setup-memory-protection.sh`](scripts/setup-memory-protection.sh) | The whole system froze when memory ran out. This sets up compressed swap and closes the heaviest browser tab first. `--undo` reverts it. |
 | [`usb-reset.sh`](scripts/usb-reset.sh) | Two USB ports and Bluetooth sometimes die until a reboot. This restarts only that USB controller. |
+| [`bt-reset.sh`](scripts/bt-reset.sh) | Bluetooth audio stutters after the laptop was last used in Windows. This resets the Bluetooth chip without a reboot. |
+| [`bt-sync-windows-key.sh`](scripts/bt-sync-windows-key.sh) | On a dual-boot laptop, headphones paired in Windows are refused in Linux. This copies the pairing key from Windows, so both can use them. |
+| [`copy-tools.zsh`](zsh/.zsh/copy-tools.zsh) | `pcopy` and `pmove` copy folders to another drive, check every file, and can continue after an interruption. `pmove` asks before it deletes the originals. |
 
 The wallpaper menu, random and effects scripts are JaKooLit's, with changes. See [CREDITS.md](CREDITS.md) for where every part comes from.
 
 ## Install
 
-You need Arch Linux. For the `hypr` part, install [JaKooLit's Hyprland-Dots](https://github.com/JaKooLit/Hyprland-Dots) first. These settings were last checked with version 2.3.20 of it and Hyprland 0.56.
+You need Arch Linux. For the `hypr`, `hypr-base`, `waybar` and `rofi` parts, install [JaKooLit's Hyprland-Dots](https://github.com/JaKooLit/Hyprland-Dots) first. These settings were last checked with version 2.3.20 of it and Hyprland 0.56.
 
 ```bash
 sudo pacman -S --needed git stow zsh tmux neovim starship fzf zoxide lsd bat fd ripgrep dust lazygit git-delta github-cli jq base-devel tree-sitter-cli nodejs npm unzip
@@ -64,11 +68,14 @@ Then:
 ### Change these before you use it
 
 - `git/.gitconfig` has my name and email. Put your own there.
-- `UserConfigs/ENVariables.conf` turns on NVIDIA settings. Comment them out on other graphics cards.
+- `hypr-base/.config/hypr/monitors.conf` and `workspaces.conf` describe my two screens. Set yours, for example with `nwg-displays`.
+- `UserConfigs/ENVariables.conf` and `hypr-base/.config/hypr/configs/ENVariables.conf` turn on NVIDIA settings. Comment them out on other graphics cards.
 - `UserConfigs/Laptops.conf` has the touchpad name of an ASUS laptop. `hyprctl devices` shows yours.
 - `scripts/usb-reset.sh` points at one USB controller. Pass your own address as the first argument.
 
-Git settings for one machine only can go in `~/.gitconfig.local`, which is not tracked.
+Git settings for one machine only can go in `~/.gitconfig.local`, and shell settings in `~/.zshrc.local`. Neither is tracked.
+
+`hypr-base/.config/hypr/hyprland.conf` also has a key for [hyprwhspr](https://github.com/goodroot/hyprwhspr) speech-to-text. It does nothing if that is not installed.
 
 ## Main keys
 
@@ -85,7 +92,7 @@ Git settings for one machine only can go in `~/.gitconfig.local`, which is not t
 ## Uninstall
 
 ```bash
-cd ~/dotfiles && stow -D zsh starship tmux nvim git hypr
+cd ~/dotfiles && stow -D zsh starship tmux nvim git alacritty hypr hypr-base waybar rofi
 ```
 
 Your earlier files are in `~/.dotfiles-backup`.
