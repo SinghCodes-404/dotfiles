@@ -35,4 +35,4 @@ Origins of the Hyprland, Neovim and prompt files were checked by comparing them 
 
 `WallpaperSuggest.sh`, `MonitorHotplugFix.sh`, `DevLayout.sh`, `install.sh` and everything in `scripts/`.
 
-The text of the GPL-3.0 is in [licenses/GPL-3.0.txt](licenses/GPL-3.0.txt).
+The repository is under the GPL-3.0, see [LICENSE](LICENSE). The kickstart.nvim files stay under MIT.

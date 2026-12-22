@@ -89,3 +89,7 @@ cd ~/dotfiles && stow -D zsh starship tmux nvim git hypr
 ```
 
 Your earlier files are in `~/.dotfiles-backup`.
+
+## Licence
+
+[GPL-3.0](LICENSE), the same as the Hyprland and prompt files it builds on. The Neovim files from kickstart.nvim are MIT.
