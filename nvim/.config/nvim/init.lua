@@ -172,9 +172,9 @@ do
   vim.keymap.set("n", "<leader>r", ":w<CR>:!python %<CR>", 
   { desc = "Run current file" })
   
-  -- Window splits
+  -- Window splits (<leader>sh is Telescope's help search, so horizontal is <leader>s-)
   vim.keymap.set('n', '<leader>sv', '<cmd>vsplit<CR>', { desc = '[S]plit [V]ertical' })
-  vim.keymap.set('n', '<leader>sh', '<cmd>split<CR>', { desc = '[S]plit [H]orizontal' })
+  vim.keymap.set('n', '<leader>s-', '<cmd>split<CR>', { desc = '[S]plit horizontal [-]' })
 
   -- Move selected lines up/down in visual mode
   -- After moving, re-select and re-indent with gv=gv
